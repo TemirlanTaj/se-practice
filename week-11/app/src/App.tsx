@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { canBook, type Interval } from './booking';
+import { availabilityReason, canBook, type Interval } from './booking';
+import { explainAvailability, mockAdapter } from './explain';
 
 type Room = { id: string; name: string; blocked: boolean; bookings: Interval[] };
 
@@ -23,11 +24,16 @@ export default function App() {
   const [endOfDay, setEndOfDay] = useState(false);
   const [result, setResult] = useState<boolean | null>(null);
   const [error, setError] = useState('');
+  const [explanation, setExplanation] = useState('');
+  const [explanationFallback, setExplanationFallback] = useState(false);
+  const [simulateFailure, setSimulateFailure] = useState(false);
+  const [explaining, setExplaining] = useState(false);
 
   const room = ROOMS.find(r => r.id === roomId)!;
 
   function check() {
     setResult(null);
+    setExplanation('');
     if (!start || !now || (!end && !endOfDay)) {
       setError('Fill in the current time, the start and the end.');
       return;
@@ -37,12 +43,38 @@ export default function App() {
     const n = toMinutes(now);
     if (!(s < e)) {
       setError('The end time must be after the start time.');
+      return;
     } else {
       setError('');
     }
 
     const ok = canBook({ start: s, end: e, now: n, blocked, bookings: room.bookings });
     setResult(ok);
+  }
+
+  async function explain() {
+    if (result === null) {
+      setError('Check availability before requesting an explanation.');
+      return;
+    }
+    setExplaining(true);
+    const s = toMinutes(start);
+    const e = endOfDay ? 1440 : toMinutes(end);
+    const n = toMinutes(now);
+    const reasonCode = availabilityReason({ start: s, end: e, now: n, blocked, bookings: room.bookings });
+    const adapter = simulateFailure
+      ? async () => { throw new Error('Simulated API failure'); }
+      : mockAdapter;
+    const output = await explainAvailability({
+      roomLabel: room.name,
+      start,
+      end: endOfDay ? '24:00' : end,
+      isAvailable: result,
+      reasonCode,
+    }, adapter, 750);
+    setExplanation(output.explanation);
+    setExplanationFallback(simulateFailure);
+    setExplaining(false);
   }
 
   return (
@@ -61,9 +93,28 @@ export default function App() {
         <label className="inline"><input type="checkbox" checked={blocked} onChange={e => setBlocked(e.target.checked)} /> Room blocked</label>
       </div>
       <button onClick={check}>Check availability</button>
+      <button
+        type="button"
+        className="secondary"
+        onClick={explain}
+        disabled={result === null || explaining}
+      >
+        {explaining ? 'Generating...' : 'Explain availability'}
+      </button>
+      <label className="inline simulate">
+        <input type="checkbox" checked={simulateFailure} onChange={e => setSimulateFailure(e.target.checked)} />
+        Simulate API failure
+      </label>
       {error && <p className="error">{error}</p>}
       {result !== null && (
         <p className={`result ${result ? 'available' : 'unavailable'}`}>{result ? 'Available' : 'Unavailable'}</p>
+      )}
+      {explanation && (
+        <section className="explanation">
+          <h2>Generated explanation (mock), not a booking decision</h2>
+          <p>{explanation}</p>
+          {explanationFallback && <p className="fallback">Safe fallback used after a simulated model failure.</p>}
+        </section>
       )}
       <h2>Existing bookings</h2>
       <ul>{room.bookings.length ? room.bookings.map((b, i) => <li key={i}>{fmt(b.start)}–{fmt(b.end)}</li>) : <li>none</li>}</ul>

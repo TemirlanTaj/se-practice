@@ -79,3 +79,7 @@ test('X2 AC4: a gap between two bookings (660-720) touching both is allowed', ()
   const bookings = [{ start: 600, end: 660 }, { start: 720, end: 780 }];
   expect(canBook({ now: 540, blocked: false, bookings, start: 660, end: 720 })).toBe(true);
 });
+
+test('V1 F2: an invalid interval is rejected before it can become a decision', () => {
+  expect(canBook({ now: 540, blocked: false, bookings: [], start: 750, end: 720 })).toBe(false);
+});
