@@ -1,0 +1,20 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f5f7fa; color: #16233a; }
+.page { max-width: 760px; margin: 2rem auto; padding: 1.5rem; background: white; border-radius: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 1rem; }
+.row label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; }
+.row label.inline { flex-direction: row; align-items: center; }
+button { margin-top: 1rem; padding: 0.6rem 1.2rem; border: 0; border-radius: 8px; background: #16233a; color: white; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button.secondary { margin-left: 0.75rem; background: #4b647e; }
+.simulate { margin-left: 1rem; }
+.explanation { margin-top: 1.25rem; padding: 1rem; border-left: 4px solid #4b647e; background: #eef3f7; }
+.explanation h2 { font-size: 1rem; margin: 0 0 0.5rem; }
+.fallback { font-size: 0.85rem; color: #7a4d00; }
+.result { margin-top: 1rem; font-weight: 600; }
+.available { color: #2f8f84; }
+.unavailable { color: #c0392b; }
+.error { color: #c0392b; margin-top: 0.75rem; }
+@media (max-width: 480px) {
+  .page { margin: 0; border-radius: 0; }
+  .row { flex-direction: column; }
+}
