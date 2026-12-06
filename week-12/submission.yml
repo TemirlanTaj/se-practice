@@ -23,7 +23,7 @@ assistant:
 
 project:
   starting_point: week-11
-  baseline_commit: 9c64c51
+  baseline_commit: 51a8efd
   language: ts
   lowcode_builder:     # student must choose a free builder
   lowcode_plan:        # student must confirm its free plan
@@ -42,7 +42,7 @@ checker:
   pass: 9
   fail: 8
   error: 1
-  commit: 787e82b
+  commit: efc24f3
   known_fails: [A3, E3, L5, L7, L8, L9, L10, L11, L12]
 
 review_findings:

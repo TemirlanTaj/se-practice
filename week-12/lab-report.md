@@ -14,7 +14,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | | |
 | --- | --- |
 | Starting point (`week-11`, `week-10`, `week-08` or `new`) | week-11 |
-| Baseline commit — Part 1, step 5 | `9c64c51` |
+| Baseline commit — Part 1, step 5 | `51a8efd` |
 | Code-based stack (language, framework, test runner) | TypeScript, React 18, Vite 5, Vitest 3.2.4 |
 | Low-code builder | Not selected yet; account setup and configuration remain for the student. |
 | Assistant (tool) | Copilot SDK in VS Code |
@@ -29,7 +29,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Current version (commit hash) | `9c64c51` |
+| Current version (commit hash) | `51a8efd` |
 | The availability function (file and name) | `canBook` in `app/src/booking.ts` |
 | The booking data the page holds now | Room A-101 has B1 10:00–11:00; Room B-204 has no bookings. There is no B2. The page has a current-time input defaulting to 09:00, separate start/end inputs, and a room selector. |
 | The behaviour I expect, in one sentence | A future, unblocked request is available only if its interval does not overlap an existing booking and lasts no more than 120 minutes. |
