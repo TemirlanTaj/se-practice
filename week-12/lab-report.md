@@ -121,45 +121,60 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | `src/validation.ts` — `validateBookingInput` | Parses strict `HH:MM` values and whole-minute duration; returns `invalid_time` for malformed, non-positive, or after-24:00 requests. |
+| Availability calculation | `src/booking.ts` — `evaluateAvailability` | Applies the six reason-code rules in the required order, using fixed read-only bookings. |
+| UI display | `src/App.tsx` — `checkAvailability` and `App` | Collects inputs, calls validation and calculation, then displays `isAvailable`, `reasonCode`, `message`, and B1/B2. |
 
 ### 4.2 How to run it
 
 ```text
-(paste here)
+npm --prefix week-12/app ci
+npm --prefix week-12/app run test:unit
+npm --prefix week-12/app run build
 ```
 
 ### 4.3 The implementation prompt and the answer
 
-What you sent, exactly (the deck's prompt with `[environment]` replaced, and the contract if you sent
-it):
+Transparency: the exact deck prompt is reproduced below with `[environment]` replaced, but it was
+not sent verbatim in this session. The implementation request came from the user's Russian
+instruction and the attached handout.
 
 ```text
-(paste here)
+Act as a software engineering assistant. Implement the Smart Campus availability contract in my computer (React + TypeScript, Vite). Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
 ```
 
-The assistant's answer, pasted unedited (its description of each changed file is enough if the code
-is long):
+Assistant response summary (not a verbatim transcript):
 
 ```text
-(paste here)
+Input parsing was separated into validation.ts. booking.ts evaluates the fixed rules in order and
+returns a decision with a reason code and clear message. App.tsx presents start, duration, current
+time, blocked status, the result, and read-only B1/B2. Focused tests cover T1-T8, validation edges,
+rule order, and the visible UI. The Vitest suite and production build passed. No low-code results or
+student review are claimed here.
 ```
 
 ### 4.4 Every changed file, decided
 
 **Decision:** `accept`, `modify` or `reject`.
 
+The decisions below are the assistant's provisional recommendations from the implementation and
+test evidence; the student has not yet personally reviewed or accepted each changed file.
+
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| `app/src/App.tsx` | Replaced the Week 11 room/end/explanation controls with the fixed A-101 start + duration form and explicit result fields. | modify | The Week 12 contract requires the fixed room and a duration input; the student should review the UI change. |
+| `app/src/booking.ts` | Added the ordered deterministic rules and decision output. | modify | Strict overlap boundaries and the specified reason-code priority are covered by tests. |
+| `app/src/validation.ts` | Added strict time and whole-duration parsing. | accept | Invalid inputs map to `invalid_time`; the calculation remains separate. |
+| `app/src/App.test.tsx` | Replaced the Week 11 explanation UI test with Week 12 result and input tests. | modify | Tests the rendered contract fields and invalidation after edits. |
+| `app/src/booking.test.ts` | Replaced Week 11 booking tests with T1–T8 and priority/boundary checks. | modify | Exercises the Week 12 contract and verifies bookings are unchanged. |
+| `app/src/validation.test.ts` | Added malformed, fractional, and after-24:00 input tests. | accept | Covers invalid-input boundaries that the form must reject. |
+| `app/src/index.css` | Reworked layout and focus styles for desktop and narrow screens. | modify | The page uses a single-column mobile layout and visible keyboard focus. |
 
 ### 4.5 Desktop and narrow screens
 
-<!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
-     page works at phone width. Write below this line -->
+`evidence/code-desktop.png` shows the 1440 px desktop page with the four inputs and both fixed
+bookings. `evidence/code-narrow.png` captures the responsive single-column main page at a narrow
+browser viewport; the fields and both bookings remain visible in the stacked layout.
 
 ---
 
@@ -208,14 +223,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 11:30, 60 | Available · `available` | | | | |
-| T2 | 10:30, 60 | Unavailable · `overlap` | | | | |
-| T3 | 11:30, 60, blocked=yes | Unavailable · `room_blocked` | | | | |
-| T4 | 11:30, 0 | validation error · `invalid_time` | | | | |
-| T5 | 11:30, 121 | validation error · `too_long` | | | | |
-| T6 | 08:00, 30 | validation error · `past_time` | | | | |
-| T7 | 13:00, 60 | Available · `available` | | | | |
-| T8 | after T1–T7 | still exactly B1 and B2 · `unchanged` | | | | |
+| T1 | 11:30, 60 | Available · `available` | `true`; `available`; “Room A-101 is available for 11:30-12:30.” | PASS | Not run: the student's free builder/account is not selected or configured yet. | NOT RUN |
+| T2 | 10:30, 60 | Unavailable · `overlap` | `false`; `overlap`; overlaps B1. | PASS | Not run: the student's free builder/account is not selected or configured yet. | NOT RUN |
+| T3 | 11:30, 60, blocked=yes | Unavailable · `room_blocked` | `false`; `room_blocked`; room blocked message. | PASS | Not run: the student's free builder/account is not selected or configured yet. | NOT RUN |
+| T4 | 11:30, 0 | validation error · `invalid_time` | `false`; `invalid_time`; duration validation message. | PASS | Not run: the student's free builder/account is not selected or configured yet. | NOT RUN |
+| T5 | 11:30, 121 | validation error · `too_long` | `false`; `too_long`; maximum-duration message. | PASS | Not run: the student's free builder/account is not selected or configured yet. | NOT RUN |
+| T6 | 08:00, 30 | validation error · `past_time` | `false`; `past_time`; choose a start later than now. | PASS | Not run: the student's free builder/account is not selected or configured yet. | NOT RUN |
+| T7 | 13:00, 60 | Available · `available` | `true`; `available`; ends exactly at 14:00. | PASS | Not run: the student's free builder/account is not selected or configured yet. | NOT RUN |
+| T8 | after T1–T7 | still exactly B1 and B2 · `unchanged` | B1 10:00-11:00 and B2 14:00-15:00 before and after T1–T7. | PASS | Not run: no low-code build exists yet, so its bookings cannot be checked. | NOT RUN |
 
 ---
 
