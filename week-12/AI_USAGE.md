@@ -13,7 +13,7 @@ including anything an AI tool produced.
 **Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** no — Task 3 has not started yet.
 <!-- Name anything you accepted without reading. -->
 
-**The contract and T1–T8's expected results were committed before either build:** no — the contract commit is pending.
+**The contract and T1–T8's expected results were committed before either build:** yes
 
 **No booking rule was changed to make one build pass:** yes
 

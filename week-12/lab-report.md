@@ -14,7 +14,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | | |
 | --- | --- |
 | Starting point (`week-11`, `week-10`, `week-08` or `new`) | week-11 |
-| Baseline commit — Part 1, step 5 | |
+| Baseline commit — Part 1, step 5 | `9c64c51` |
 | Code-based stack (language, framework, test runner) | TypeScript, React 18, Vite 5, Vitest 3.2.4 |
 | Low-code builder | Not selected yet; account setup and configuration remain for the student. |
 | Assistant (tool) | Copilot SDK in VS Code |
@@ -29,7 +29,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Current version (commit hash) | Baseline commit hash to be filled after the baseline commit. |
+| Current version (commit hash) | `9c64c51` |
 | The availability function (file and name) | `canBook` in `app/src/booking.ts` |
 | The booking data the page holds now | Room A-101 has B1 10:00–11:00; Room B-204 has no bookings. There is no B2. The page has a current-time input defaulting to 09:00, separate start/end inputs, and a room selector. |
 | The behaviour I expect, in one sentence | A future, unblocked request is available only if its interval does not overlap an existing booking and lasts no more than 120 minutes. |
@@ -84,7 +84,8 @@ input, and only the existing 10:00–11:00 booking. No Week 12 code had been app
 
 ### 3.1 The user story
 
-<!-- One story both builds share: As a ..., I want ..., so that ... -->
+As a student, I want to check a start time and duration for fictional Room A-101, so that I can
+see an availability decision and its reason without changing the existing bookings.
 
 ### 3.2 SC1–SC6, for both builds
 
@@ -92,25 +93,25 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | ID | Criterion (the deck's) | Code-based build | Low-code build |
 | --- | --- | --- | --- |
-| SC1 | Start time must be in the future. | | |
-| SC2 | Duration must be greater than zero and at most 120 minutes. | | |
-| SC3 | Overlapping bookings are unavailable. | | |
-| SC4 | Blocked room is unavailable. | | |
-| SC5 | Display a clear decision without changing existing bookings. | | |
-| SC6 | Invalid input receives understandable feedback. | | |
+| SC1 | Start time must be in the future. | `start` and `now` time inputs; reject `start <= now` with `past_time`. | Planned equivalent time controls and the same `past_time` rule; builder not selected yet. |
+| SC2 | Duration must be greater than zero and at most 120 minutes. | Whole-minute `durationMinutes` input; reject non-whole/<=0 as `invalid_time`, >120 as `too_long`. | Planned equivalent duration input and same validation/reason codes; builder not selected yet. |
+| SC3 | Overlapping bookings are unavailable. | Compare the requested interval against read-only B1 and B2 using strict overlap; show `overlap`. | Planned same fixed bookings and strict-overlap expression; builder not selected yet. |
+| SC4 | Blocked room is unavailable. | `roomBlocked` checkbox, default no; show `room_blocked` when checked. | Planned yes/no control, default no, and same `room_blocked` outcome; builder not selected yet. |
+| SC5 | Display a clear decision without changing existing bookings. | Render `isAvailable`, `reasonCode`, `message`, and the fixed bookings; never write to bookings. | Planned result fields and read-only bookings; verify no mutation in the selected builder. |
+| SC6 | Invalid input receives understandable feedback. | Display the rule's clear message beside the decision; malformed time/duration is `invalid_time`. | Planned matching validation messages and reason codes; verify builder behavior after selection. |
 
 ### 3.3 Inputs and outputs
 
 | Field | Type and allowed values | Code-based control or value | Low-code control or value |
 | --- | --- | --- | --- |
-| `start` | | | |
-| `durationMinutes` | | | |
-| `roomBlocked` | | | |
-| `now` | | | |
-| `bookings` | | | |
-| `isAvailable` | | | |
-| `reasonCode` | | | |
-| `message` | | | |
+| `start` | input; 24-hour `HH:MM` | HTML time input | Planned time input; builder not selected |
+| `durationMinutes` | input; whole minutes | Numeric input, step 1; retain raw text to reject decimals | Planned numeric input, whole minutes; builder not selected |
+| `roomBlocked` | input; yes / no | Checkbox, default no | Planned toggle/select, default no; builder not selected |
+| `now` | input; 24-hour `HH:MM`, default `09:00` | HTML time input | Planned time input, default `09:00`; builder not selected |
+| `bookings` | input; fixed, unchanged list B1 `10:00–11:00`, B2 `14:00–15:00` | Read-only fixed data in availability module | Planned read-only fixed data; builder not selected |
+| `isAvailable` | output; boolean | Result status (`Available` / `Unavailable`) | Planned boolean/result status; builder not selected |
+| `reasonCode` | output; six contract codes | Visible reason-code field | Planned visible code field; builder not selected |
+| `message` | output; clear sentence | Visible feedback message | Planned feedback text; builder not selected |
 
 ---
 
@@ -207,14 +208,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | |
-| T2 | | | | | | |
-| T3 | | | | | | |
-| T4 | | | | | | |
-| T5 | | | | | | |
-| T6 | | | | | | |
-| T7 | | | | | | |
-| T8 | | | | | | |
+| T1 | 11:30, 60 | Available · `available` | | | | |
+| T2 | 10:30, 60 | Unavailable · `overlap` | | | | |
+| T3 | 11:30, 60, blocked=yes | Unavailable · `room_blocked` | | | | |
+| T4 | 11:30, 0 | validation error · `invalid_time` | | | | |
+| T5 | 11:30, 121 | validation error · `too_long` | | | | |
+| T6 | 08:00, 30 | validation error · `past_time` | | | | |
+| T7 | 13:00, 60 | Available · `available` | | | | |
+| T8 | after T1–T7 | still exactly B1 and B2 · `unchanged` | | | | |
 
 ---
 
