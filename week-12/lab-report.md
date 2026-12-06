@@ -342,7 +342,15 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| A3 | No low-code builder has been selected, so there is no export or builder-specific no-export note yet. |
+| E3 | No low-code build or genuine low-code screenshot exists yet. |
+| L5 | The builder, free plan, configuration, limitations, and simulations cannot be recorded until the student's account is used. |
+| L7 | Whole-minute setup, implementation, debugging, and testing times were not measured for both builds; they will not be estimated after the fact. |
+| L8 | The required security checks on both builds have not been completed. |
+| L9 | The comparison matrix needs low-code results, measured effort, and security evidence. |
+| L10 | The comparison prompt has not been run with evidence, so there is no answer or checked-claims table. |
+| L11 | A recommendation is deferred until both builds have measured results. |
+| L12 | The 80–150 word reflection must be written by the student in their own words. |
 
 ---
 
