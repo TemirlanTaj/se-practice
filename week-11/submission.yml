@@ -1,0 +1,69 @@
+# week-11/submission.yml — your declaration for this lab.
+#
+# Facts only. Every explanation goes in lab-report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+week: "11"
+
+student:
+  name: Temirlan Tazhibayev
+  student_id: 24B032043
+  github: TemirlanTaj
+
+assistant:
+  tool: Copilot
+  model: not displayed
+  environment: copilot
+
+reviewer:
+  tool: Copilot
+  model: not displayed
+  same_model_as_builder: yes
+
+project:
+  starting_point: week-10
+  baseline_commit: c8ab40b
+  language: ts
+  vitest: 3.2.4
+
+feature:
+  adapter: mock
+  timeout_ms: 750
+  prompt_chosen: B
+
+counts:
+  tests_baseline: 17
+  tests_final: 30
+  cases_run: 9
+  findings_verified: 3
+  findings_confirmed: 3
+
+decision:
+  fixed: [V2, V3]
+  demo_ready: yes
+
+checker:
+  pass: 27
+  fail: 0
+  error: 0
+  commit: a0df84f
+  known_fails: []
+
+review_findings:
+  - "V1: Week 10 AC4 and booking.test.ts T01/T08 allow touching endpoints, contrary to app/AGENTS.md AC4; aligned instructions after teacher clarification"
+  - "V2: F2 validator in app/src/explain.ts missed unsupported boundary time 24:30; regression test now verifies fallback"
+  - "V3: F1 availability state in app/src/App.tsx remained visible after request changes; App.test.tsx verifies invalidation"
+
+honesty:
+  changes_reviewed_by_me: yes
+  no_key_in_browser: yes
+  review_was_read_only: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
