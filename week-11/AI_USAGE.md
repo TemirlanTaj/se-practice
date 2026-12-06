@@ -9,7 +9,7 @@ including anything an AI tool produced.
 | Copilot | not displayed | the feature: mock adapter, explain.ts, the button (Task 3) | `app/src/booking.ts`, `app/src/App.tsx`, `app/src/explain.ts`, `app/src/explain.test.ts`, `app/src/index.css` |
 | Copilot | not displayed | the three prompts compared (Task 4) | none — a fresh chat per prompt |
 | Copilot | not displayed | read-only agentic review (Task 6) | none — "Do not edit files" |
-| Copilot | not displayed | the two fixes (Task 7) | `app/src/App.tsx`, `app/src/explain.ts`, `app/src/booking.test.ts`, `app/src/explain.test.ts` |
+| Copilot | not displayed | AC4 clarification and Task 7 fixes V2/V3 | `app/AGENTS.md`, `app/src/App.tsx`, `app/src/App.test.tsx`, `app/src/explain.ts`, `app/src/explain.test.ts`, `app/package.json`, `app/package-lock.json` |
 
 **Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.2):** yes
 <!-- Name anything you accepted without reading. -->
@@ -20,7 +20,8 @@ including anything an AI tool produced.
 change afterwards:** yes
 <!-- If it edited anything, say what and how you undid it. -->
 
-**I labelled every finding in §7.3 after verifying it myself:** yes
+**I labelled every finding in §7.3 after verifying it myself:** yes — I checked V1 against Week 10
+AC4, `app/AGENTS.md`, and T01/T08; I reviewed the regression tests for V2 and V3.
 
 **I used another assistant as well (to explain an error, to draft text in lab-report.md, …):** no
 <!-- If "yes": which one, the exact model, and for which section. -->

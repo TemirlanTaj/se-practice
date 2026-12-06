@@ -1,3 +1,14 @@
+# week-11/submission.yml — your declaration for this lab.
+#
+# Facts only. Every explanation goes in lab-report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
 schema: 1
 week: "11"
 
@@ -29,13 +40,13 @@ feature:
 
 counts:
   tests_baseline: 17
-  tests_final: 28
+  tests_final: 30
   cases_run: 9
   findings_verified: 3
-  findings_confirmed: 2
+  findings_confirmed: 3
 
 decision:
-  fixed: [V1, V2]
+  fixed: [V2, V3]
   demo_ready: yes
 
 checker:
@@ -46,9 +57,9 @@ checker:
   known_fails: []
 
 review_findings:
-  - "V1: App.tsx invalid interval can continue past validation instead of stopping, affecting AC1"
-  - "V2: explain.ts reasonCode mismatch could let model text disagree with deterministic overlap or blocked decisions"
-  - "V3: prompt injection through roomLabel is unsupported because src/App.tsx uses a fixed room list"
+  - "V1: Week 10 AC4 and booking.test.ts T01/T08 allow touching endpoints, contrary to app/AGENTS.md AC4; aligned instructions after teacher clarification"
+  - "V2: F2 validator in app/src/explain.ts missed unsupported boundary time 24:30; regression test now verifies fallback"
+  - "V3: F1 availability state in app/src/App.tsx remained visible after request changes; App.test.tsx verifies invalidation"
 
 honesty:
   changes_reviewed_by_me: yes

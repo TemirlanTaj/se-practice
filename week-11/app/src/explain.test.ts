@@ -93,6 +93,22 @@ test('V2 F2: a contradicting or reason-mismatched model answer uses the fallback
   expect(output.explanation).not.toContain('blocked');
 });
 
+test('V2 F2: an unsupported 24:30 time uses the fallback', async () => {
+  const adapter: ExplainAdapter = async () => ({
+    explanation: 'Room A-101 is unavailable from 23:00 to 24:30 because the request overlaps.',
+  });
+  const output = await explainAvailability({
+    roomLabel: 'Room A-101',
+    start: '23:00',
+    end: '24:00',
+    isAvailable: false,
+    reasonCode: 'overlap',
+  }, adapter, 500);
+  expect(output.explanation).toBe(
+    'Room A-101 is unavailable for 23:00-24:00 because it overlaps an existing booking.',
+  );
+});
+
 test('E9 F4: a simulated API failure produces the fallback', async () => {
   const adapter: ExplainAdapter = async () => {
     throw new Error('Simulated API failure');

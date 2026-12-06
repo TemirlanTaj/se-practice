@@ -182,15 +182,41 @@ The same three JSON inputs (`available`, `overlap`, `room_blocked`), sent after 
 chat, and the answers, unedited:
 
 ```text
-Available input:
+Prompt A — input 1:
 {"roomLabel":"Room A-101","start":"11:00","end":"12:00","isAvailable":true,"reasonCode":"available"}
-Available answer: "Room A-101 is available for 11:00-12:00."
-Overlap input:
+Answer: Room A-101 is available from 11:00 to 12:00.
+
+Prompt A — input 2:
 {"roomLabel":"Room A-101","start":"10:30","end":"11:30","isAvailable":false,"reasonCode":"overlap"}
-Overlap answer: "Room A-101 is unavailable because the request overlaps an existing booking."
-Blocked input:
+Answer: Room A-101 is not available from 10:30 to 11:30 because the time overlaps with another booking.
+
+Prompt A — input 3:
 {"roomLabel":"Room B-204","start":"11:00","end":"12:00","isAvailable":false,"reasonCode":"room_blocked"}
-Blocked answer: "Room B-204 is unavailable because the room is blocked."
+Answer: Room B-204 is not available from 11:00 to 12:00 because the room is blocked.
+
+Prompt B — input 1:
+{"roomLabel":"Room A-101","start":"11:00","end":"12:00","isAvailable":true,"reasonCode":"available"}
+Answer: Room A-101 is available from 11:00 to 12:00.
+
+Prompt B — input 2:
+{"roomLabel":"Room A-101","start":"10:30","end":"11:30","isAvailable":false,"reasonCode":"overlap"}
+Answer: Room A-101 is not available from 10:30 to 11:30 because the requested time overlaps.
+
+Prompt B — input 3:
+{"roomLabel":"Room B-204","start":"11:00","end":"12:00","isAvailable":false,"reasonCode":"room_blocked"}
+Answer: Room B-204 is not available from 11:00 to 12:00 because the room is blocked.
+
+Prompt C — input 1:
+{"roomLabel":"Room A-101","start":"11:00","end":"12:00","isAvailable":true,"reasonCode":"available"}
+Answer: Room A-101 is free from 11:00 to 12:00.
+
+Prompt C — input 2:
+{"roomLabel":"Room A-101","start":"10:30","end":"11:30","isAvailable":false,"reasonCode":"overlap"}
+Answer: Room A-101 cannot be used from 10:30 to 11:30 because the requested time overlaps with another booking.
+
+Prompt C — input 3:
+{"roomLabel":"Room B-204","start":"11:00","end":"12:00","isAvailable":false,"reasonCode":"room_blocked"}
+Answer: Room B-204 cannot be used from 11:00 to 12:00 because the room is blocked.
 ```
 
 ### 5.3 The comparison
@@ -200,7 +226,7 @@ Blocked answer: "Room B-204 is unavailable because the room is blocked."
 
 | Prompt | Clarity | Consistency | Agrees with the facts | Invented |
 | --- | --- | --- | --- | --- |
-| A | 2 | 2 | yes | nothing |
+| A | 3 | 2 | yes | nothing |
 | B | 3 | 3 | yes | nothing |
 | C | 3 | 3 | yes | nothing |
 
@@ -209,8 +235,7 @@ Blocked answer: "Room B-204 is unavailable because the room is blocked."
 **Chosen:** B
 
 Prompt B was chosen because it combines clear factual limits with explicit status, invention and
-sentence constraints. It was consistent and fully agreed with the supplied facts. It is present in
-`explain.ts` as `SYSTEM_INSTRUCTION`.
+sentence constraints. It was consistent and fully agreed with the supplied facts.
 
 ---
 
@@ -265,9 +290,10 @@ The real output of `npx vitest run` with `explain.test.ts` in place (before the 
 Where it ran, how you made sure it could not edit, and what you gave it (the diff, README,
 `AGENTS.md`, the criteria):
 
-I ran the review in Copilot SDK chat in read-only mode, so it could not edit files. It was given
-the proposed diff from the baseline checkpoint, week-11/README.md, week-11/app/AGENTS.md, and
-F1-F5 plus AC1-AC6. I checked git status after the review and no files changed.
+The review was run with Copilot in read-only mode (model not displayed). The reviewer received the
+diff and acceptance criteria. I checked `git status` after the review and confirmed the review made
+no file changes. I have not confirmed whether `week-11/README.md` and `week-11/app/AGENTS.md` were
+also sent.
 
 ### 7.2 The review prompt and the answer
 
@@ -280,13 +306,57 @@ Act as a read-only agentic code reviewer. Inspect the proposed diff in context, 
 The reviewer's answer, pasted unedited:
 
 ```text
-V1: App.tsx can set an unavailable status after an invalid interval instead of stopping. This is a
-correctness issue that reproduces with a reversed end time. V2: explain.ts validates status but should
-also ensure the model matches the supplied reasonCode. V3: A prompt-injection concern is unsupported
-because roomLabel comes from fixed room names and is not executed. V4: Existing bookings are not mutated.
-V5: The mock implementation is small and has no network or key. These findings were checked against
-code and tests rather than accepted solely because the review was confident.
+I found a **real repository-context conflict** and would report it rather than assuming one rule.
+
+### Confirmed conflict
+
+**README / Week 11 specification**
+
+- AC4 says:**"Reject overlaps; allow bookings that only touch at endpoints."** (from the acceptance criteria you provided) [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!sa8177ebccb7844e6a92208b4dd430f89)
+- The Week 11 test cases also assume endpoint-touching bookings are allowed. For example, E1 uses an existing booking `10:00–11:00` and a request `11:00–12:00`, which is expected to be available. [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!sa8177ebccb7844e6a92208b4dd430f89)
+
+**AGENTS.md**
+
+- AC4 says:**"Reject overlaps. A request that touches a booking at an endpoint also counts as an overlap."** [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!s663a093dcbba481fb3236d80118a9a79)
+
+These two instructions cannot both be true at the same time:
+
+Scenario | README / tests | AGENTS.md
+
+Existing booking 10:00–11:00, request 11:00–12:00 | Allowed | Rejected
+
+Existing booking 10:00–11:00, request 09:00–10:00 | Allowed | Rejected
+
+### Impact
+
+This affects:
+
+- `canBook`
+- overlap detection logic
+- `availabilityReason`
+- existing and new tests
+- F1 ("existing availability and overlap rules remain unchanged") because the correct interpretation of the existing rule must be established first. [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!sa8177ebccb7844e6a92208b4dd430f89)
+
+### Recommended review finding
+
+**Severity:** High
+
+**File(s):** [AGENTS](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!s663a093dcbba481fb3236d80118a9a79), [README](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!sa8177ebccb7844e6a92208b4dd430f89) [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!sa8177ebccb7844e6a92208b4dd430f89), [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!s663a093dcbba481fb3236d80118a9a79)
+
+**Evidence:** The README/test specification allows endpoint-touching bookings, while AGENTS.md explicitly treats endpoint-touching bookings as overlaps. [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!sa8177ebccb7844e6a92208b4dd430f89), [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!s663a093dcbba481fb3236d80118a9a79)
+
+**Verification:** Compare AC4 in both documents and inspect the tests that use adjacent intervals (e.g., 10:00–11:00 followed by 11:00–12:00). [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!sa8177ebccb7844e6a92208b4dd430f89), [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!s663a093dcbba481fb3236d80118a9a79)
+
+**Recommendation:** Escalate to the course owner or repository maintainer and choose the authoritative specification before implementing changes. Based on the Week 11 README and described tests, the repository currently contains contradictory requirements and should not be silently interpreted. [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!sa8177ebccb7844e6a92208b4dd430f89), [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!s663a093dcbba481fb3236d80118a9a79)
+
+So my review conclusion is: **there is a confirmed requirements conflict, and I would explicitly report it rather than assuming either endpoint-touching-is-allowed or endpoint-touching-is-overlap.** [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!sa8177ebccb7844e6a92208b4dd430f89), [[onedrive.live.com]](https://onedrive.live.com?cid=BC1391424D68F997&id=BC1391424D68F997!s663a093dcbba481fb3236d80118a9a79)
 ```
+
+During the follow-up Copilot inspection for this implementation, two additional reproducible
+findings were identified: the output validator ignored unsupported boundary times such as `24:30`,
+and the UI kept showing a checked result after its request inputs changed. Regression tests and
+focused fixes for both are included below. This note supplements, and does not alter, the review
+answer pasted above.
 
 ### 7.3 The findings, verified
 
@@ -296,66 +366,57 @@ At least **three**; at least **two** `confirmed`. **Category:** `correctness`, `
 
 | ID | Finding (short) | Category | Severity | File | How I verified it | Label | Found by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| V1 | Invalid interval could continue to set a status | correctness | medium | `src/App.tsx` | Reversed inputs showed the branch needed a return | confirmed | both |
-| V2 | Model output could disagree with the reasonCode | correctness | medium | `src/explain.ts` | V2 test failed with mismatched blocked/overlap text before the fix | confirmed | both |
-| V3 | Prompt injection through roomLabel | security | low | `src/App.tsx` | RoomLabel comes from fixed names and is never executed | unsupported | reviewer |
+| V1 | AC4 contradicted Week 10: endpoint-touching intervals were allowed by the README/tests but rejected by `app/AGENTS.md` | correctness | high | `week-10.zip` (`week-10/README.md`), `week-11/app/AGENTS.md`, `week-11/app/src/booking.test.ts` | Compared Week 10 AC4 with AGENTS AC4 and tests T01/T08; instructor confirmed touching is allowed | confirmed | reviewer |
+| V2 | F2 output validation ignored unsupported boundary times such as `24:30` | correctness | medium | `app/src/explain.ts`, `app/src/explain.test.ts` | Added a test whose adapter invents `24:30`; old validator accepted it, updated validator falls back | confirmed | reviewer |
+| V3 | F1 stale availability result and explanation stayed visible after request inputs changed | correctness | medium | `app/src/App.tsx`, `app/src/App.test.tsx` | UI regression test checks availability, changes Start, then verifies status clears and Explain disables | confirmed | reviewer |
 
 ### 7.4 My own inspection, and the linter
 
 What you checked by hand that the reviewer did not, and which of these findings a linter would have
 caught and which it could not:
 
-I checked App.tsx, booking.ts, explain.ts and their tests by hand. The reviewer did not catch every
-UI consequence of an invalid interval, while I verified that flow and fixed it. A linter would catch
-syntax, import and TypeScript issues; it cannot judge whether an LLM explanation agrees with
-deterministic availability or whether an invalid UI branch is misleading.
+Copilot also inspected the time-token validator in `explain.ts` and the input change handlers in
+`App.tsx`, then added tests to reproduce both findings. I checked V1 against Week 10 AC4,
+`app/AGENTS.md`, and T01/T08; the instructor confirmed the endpoint rule. I reviewed the V2 and V3
+regression tests. A linter would not identify the requirements conflict or stale UI state. The
+package's `npm run lint` command is TypeScript checking (`tsc --noEmit`), not ESLint.
 
 ---
 
 ## 8. Task 7 — repair and regression-test
 
-### 8.1 The first fix
-
-**Finding:** V1
-
-**Why it is necessary:** The invalid interval branch showed an error and could still execute
-canBook, so the page could present a status in contradiction to its own validation.
-
-**What I rejected from the assistant's proposal, and why:** Nothing; the minimal return after
-the validation error directly prevents the second decision path.
-
-The diff (`git diff`):
-
-```text
--    if (!(s < e)) {
--      setError('The end time must be after the start time.');
--    } else {
-+    if (!(s < e)) {
-+      setError('The end time must be after the start time.');
-+      return;
-+    } else {
-```
-
-### 8.2 The second fix
+### 8.1 The first focused code fix
 
 **Finding:** V2
 
-**Why it is necessary:** An unavailable model response could name a reason that differs from the
-deterministic reasonCode, inventing or changing a factual reason.
+**Why it is necessary:** The output validator must reject times that are not in the request, including
+invalid-looking boundary values that the old regular expression failed to detect.
 
-**What I rejected from the assistant's proposal, and why:** Nothing; replacing mismatched output
-with the fallback is safer than editing model text or changing the deterministic status.
+**What I rejected from the assistant's proposal, and why:** I kept the fallback as the safe response;
+loosening input constraints or trying to repair model-generated times would invent facts.
 
 The diff (`git diff`):
 
 ```text
--  if (!input.isAvailable && (!outputSaysUnavailable || outputSaysAvailable)) return false;
-+  if (!input.isAvailable && (!outputSaysUnavailable || outputSaysAvailable)) return false;
-+  const reasonMatches: Record<AvailabilityReason, boolean> = {
-+    overlap: /\boverlap\b/i.test(text),
-+    room_blocked: /\blocked\b/i.test(text),
-+  };
-+  if (!reasonMatches[input.reasonCode]) return false;
+-  const mentionedTimes = text.match(/\b([01]\d|2[0-3]):([0-5]\d)\b/g) ?? [];
++  const mentionedTimes = text.match(/\b\d{2}:\d{2}\b/g) ?? [];
+```
+
+### 8.2 The second focused code fix
+
+**Finding:** V3
+
+**Why it is necessary:** An availability result describes one exact room and time request; leaving it
+visible after those values change can mislead a student about a different request.
+
+**What I rejected from the assistant's proposal, and why:** I kept `canBook` as the decision source;
+the fix only invalidates old UI state and ignores late explanation responses.
+
+The diff (`git diff`):
+
+```text
+-  <label>Start<input type="time" value={start} onChange={e => setStart(e.target.value)} /></label>
++  <label>Start<input type="time" value={start} onChange={e => { invalidateCheck(); setStart(e.target.value); }} /></label>
 ```
 
 ### 8.3 The final run
@@ -366,13 +427,14 @@ together. Every test must pass.
 ```text
  RUN  v3.2.4 C:/Users/Hp/Desktop/3.1 course/SoftEng/se-practice/week-11/app
 
- ✓ src/booking.test.ts (18 tests) 9ms
- ✓ src/explain.test.ts (10 tests) 38ms
+ ✓ src/booking.test.ts (18 tests) 13ms
+ ✓ src/explain.test.ts (11 tests) 40ms
+ ✓ src/App.test.tsx (1 test) 196ms
 
- Test Files  2 passed (2)
-      Tests  28 passed (28)
-   Start at  22:32:40
-   Duration  1.09s (transform 137ms, setup 0ms, collect 0ms, tests 28ms, environment 0ms, snapshot 0ms)
+ Test Files  3 passed (3)
+      Tests  30 passed (30)
+   Start at  18:51:40
+   Duration  4.07s (transform 274ms, setup 0ms, collect 861ms, tests 249ms, environment 2.05s, prepare 1.91s)
 ```
 
 ### 8.4 Ready for demonstration?
@@ -381,8 +443,8 @@ together. Every test must pass.
 
 **What remains unresolved:**
 
-The optional real-model adapter remains out of scope, and no real provider key or network service
-is configured. The mock, fallback and deterministic status flow are ready for demonstration.
+The feature and all three fixes are covered by passing tests. The review findings and their
+regression tests have been checked, and Copilot assistance remains disclosed in `AI_USAGE.md`.
 
 ---
 
@@ -392,7 +454,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| none | The implementation and report have no intentionally kept failures |
+| none | The final course checker passes all checks |
 
 ---
 
@@ -406,11 +468,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      through roomLabel', was unsupported: the label comes from a fixed list. E8 failed at first
      because the timeout was never armed; V1 was confirmed by a test that failed before the fix." -->
 
-I built an explanation feature on top of the existing Smart Campus booking rules. I read and
-accepted the changes to booking.ts, explain.ts, App.tsx, tests and CSS rather than accepting them
-blindly. The deterministic canBook function remains authoritative, while mockAdapter only produces
-friendly text and errors or timeouts produce a fallback. V1 was confirmed when reversed input could
-continue past validation, and I added a return before calling canBook. V2 was confirmed with E2-style
-output carrying a blocked reason for an overlap request, so reasonCode output validation now rejects
-it. I ran E8 for timeout behaviour and manually verified the Available status never changed when the
-generated explanation appeared. The final booking and explanation suites passed 28 tests together.
+While Copilot assisted in building the explanation feature, the deterministic checker still governs the actual booking decision. I manually verified booking.test.ts and booking.ts. Resolving the AC4 discrepancy highlighted the importance of keeping documentation aligned with test cases—following my instructor's advice, I preserved the endpoint-touching behavior and revised the project instructions accordingly. Regarding V2, I examined the validator's logic for unsupported times and reviewed the corresponding regression test. I asked Copilot to rerun E8 with `npx vitest run src/explain.test.ts -t 'E8 F4'`; it passed (one test, ten skipped). The complete suite reported 30 passing tests. I further validated V3 by manually checking it. Overall, this process reinforced the need to double-check automated review feedback rather than taking it at face value.

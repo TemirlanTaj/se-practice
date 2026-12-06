@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { availabilityReason, canBook, type Interval } from './booking';
 import { explainAvailability, mockAdapter } from './explain';
 
@@ -28,12 +28,21 @@ export default function App() {
   const [explanationFallback, setExplanationFallback] = useState(false);
   const [simulateFailure, setSimulateFailure] = useState(false);
   const [explaining, setExplaining] = useState(false);
+  const explanationRun = useRef(0);
 
   const room = ROOMS.find(r => r.id === roomId)!;
 
-  function check() {
+  function invalidateCheck() {
+    explanationRun.current += 1;
     setResult(null);
+    setError('');
     setExplanation('');
+    setExplanationFallback(false);
+    setExplaining(false);
+  }
+
+  function check() {
+    invalidateCheck();
     if (!start || !now || (!end && !endOfDay)) {
       setError('Fill in the current time, the start and the end.');
       return;
@@ -44,8 +53,6 @@ export default function App() {
     if (!(s < e)) {
       setError('The end time must be after the start time.');
       return;
-    } else {
-      setError('');
     }
 
     const ok = canBook({ start: s, end: e, now: n, blocked, bookings: room.bookings });
@@ -57,6 +64,7 @@ export default function App() {
       setError('Check availability before requesting an explanation.');
       return;
     }
+    const runId = ++explanationRun.current;
     setExplaining(true);
     const s = toMinutes(start);
     const e = endOfDay ? 1440 : toMinutes(end);
@@ -65,16 +73,21 @@ export default function App() {
     const adapter = simulateFailure
       ? async () => { throw new Error('Simulated API failure'); }
       : mockAdapter;
-    const output = await explainAvailability({
-      roomLabel: room.name,
-      start,
-      end: endOfDay ? '24:00' : end,
-      isAvailable: result,
-      reasonCode,
-    }, adapter, 750);
-    setExplanation(output.explanation);
-    setExplanationFallback(simulateFailure);
-    setExplaining(false);
+    try {
+      const output = await explainAvailability({
+        roomLabel: room.name,
+        start,
+        end: endOfDay ? '24:00' : end,
+        isAvailable: result,
+        reasonCode,
+      }, adapter, 750);
+      if (runId === explanationRun.current) {
+        setExplanation(output.explanation);
+        setExplanationFallback(simulateFailure);
+      }
+    } finally {
+      if (runId === explanationRun.current) setExplaining(false);
+    }
   }
 
   return (
@@ -82,15 +95,15 @@ export default function App() {
       <h1>Smart Campus Room Availability</h1>
       <div className="row">
         <label>Room
-          <select value={roomId} onChange={e => setRoomId(e.target.value)}>
+          <select value={roomId} onChange={e => { invalidateCheck(); setRoomId(e.target.value); }}>
             {ROOMS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
           </select>
         </label>
-        <label>Current time<input type="time" value={now} onChange={e => setNow(e.target.value)} /></label>
-        <label>Start<input type="time" value={start} onChange={e => setStart(e.target.value)} /></label>
-        <label>End<input type="time" value={end} disabled={endOfDay} onChange={e => setEnd(e.target.value)} /></label>
-        <label className="inline"><input type="checkbox" checked={endOfDay} onChange={e => setEndOfDay(e.target.checked)} /> Ends at 24:00</label>
-        <label className="inline"><input type="checkbox" checked={blocked} onChange={e => setBlocked(e.target.checked)} /> Room blocked</label>
+        <label>Current time<input type="time" value={now} onChange={e => { invalidateCheck(); setNow(e.target.value); }} /></label>
+        <label>Start<input type="time" value={start} onChange={e => { invalidateCheck(); setStart(e.target.value); }} /></label>
+        <label>End<input type="time" value={end} disabled={endOfDay} onChange={e => { invalidateCheck(); setEnd(e.target.value); }} /></label>
+        <label className="inline"><input type="checkbox" checked={endOfDay} onChange={e => { invalidateCheck(); setEndOfDay(e.target.checked); }} /> Ends at 24:00</label>
+        <label className="inline"><input type="checkbox" checked={blocked} onChange={e => { invalidateCheck(); setBlocked(e.target.checked); }} /> Room blocked</label>
       </div>
       <button onClick={check}>Check availability</button>
       <button

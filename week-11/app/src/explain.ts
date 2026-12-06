@@ -15,9 +15,9 @@ export type ExplainAdapter = (
 ) => Promise<ExplanationOutput>;
 
 export const SYSTEM_INSTRUCTION =
-  'Use only the supplied roomLabel, start, end, isAvailable, and reasonCode. ' +
-  'Write at most two sentences that explain the decision. Do not invent bookings, people, ' +
-  'times, or other facts, and never change isAvailable.';
+  'You explain campus-room availability. Use only roomLabel, start, end, isAvailable, and reasonCode only. ' +
+  'Never override isAvailable, add a booking or person, or claim a time not supplied. Write at most ' +
+  'two sentences and agree with the status. If facts are unavailable, say only that.';
 
 const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
@@ -92,7 +92,7 @@ function validateExplanation(input: ExplainInput, output: ExplanationOutput): bo
   };
   if (!reasonMatches[input.reasonCode]) return false;
 
-  const mentionedTimes = text.match(/\b([01]\d|2[0-3]):([0-5]\d)\b/g) ?? [];
+  const mentionedTimes = text.match(/\b\d{2}:\d{2}\b/g) ?? [];
   const allowedTimes = new Set([input.start, input.end]);
   if (mentionedTimes.some(time => !allowedTimes.has(time))) return false;
   return true;
