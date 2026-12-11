@@ -106,7 +106,7 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-11 | Not committed | The owner described a game-achievement journal | Requirements and content/privacy decisions drafted locally; checkpoint not pushed |
+| CP1 Requirements | 2026-12-11 | `f0fac45` | The owner described a game-achievement journal | Requirements and content/privacy decisions committed in `f0fac45` |
 | CP2 Design | 2026-12-11 | Not committed | N/A | Sitemap, wireframes, and editable diagrams drafted locally; checkpoint not pushed |
 | CP3 Prototype | 2026-12-11 | Not committed | User requested an English-default site with Hollow Knight/Silksong progress | Static trilingual site, local images, filterable journal; no unchanged first-output commit |
 | CP4 Quality | 2026-12-11 | Not committed | User requested continuing implementation | Local browser checks and checker run; translation review, user test, AI review incomplete |
@@ -325,7 +325,7 @@ The tool, what it checked, and its real output or score.
 | Tool | What it checked | Result |
 | --- | --- | --- |
 | `node --check site/app.js` | JavaScript syntax | PASS (exit code 0) |
-| `python tests/check_tsis.py` | Assignment structure and evidence requirements | 17 PASS, 9 FAIL, 0 ERROR; run at HEAD `76ebc61` |
+| `python tests/check_tsis.py` | Assignment structure and evidence requirements | 17 PASS, 9 FAIL, 0 ERROR; run at HEAD `f0fac45` |
 
 ```text
 PASS   W1   site/: an entry page and a README
@@ -425,7 +425,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | E1 | No real launch desktop/mobile screenshots; there is no deployed site |
 | E2 | No per-language launch screenshots; there is no deployed site |
 | A1 | Six complete, unedited prompt/response exchanges with evaluations have not been assembled |
-| L4 | Checkpoint history is local only; no pushed commit hashes exist |
+| L4 | CP1 hash is recorded; CP2–CP5 do not yet have commits |
 | L7 | The unchanged first prototype output was not preserved as a commit |
 | L11 | No independent-person user test was performed |
 | L13 | No separate agentic review or verified review findings were produced |

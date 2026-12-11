@@ -1,0 +1,41 @@
+classDiagram
+    class IndexPage {
+      +header
+      +hero
+      +progressCards
+      +journal
+      +gallery
+      +nextChallenge
+      +footer
+    }
+
+    class LocaleDictionary {
+      +en
+      +kk
+      +ru
+      +pageTitle
+      +timelineEntries
+    }
+
+    class LanguageController {
+      +setLanguage(code)
+      +updateMetadata()
+      +updateAriaLabels()
+    }
+
+    class JournalController {
+      +activeFilter
+      +renderTimeline(language)
+      +setFilter(game)
+    }
+
+    class LocalAssets {
+      +hollowKnightScreenshot
+      +silksongScreenshot
+    }
+
+    IndexPage --> LanguageController : language buttons
+    IndexPage --> JournalController : game filters
+    LanguageController --> LocaleDictionary : reads
+    JournalController --> LocaleDictionary : reads entries
+    IndexPage --> LocalAssets : displays with attribution

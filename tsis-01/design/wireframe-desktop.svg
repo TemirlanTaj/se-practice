@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Low-fidelity desktop wireframe</title>
+  <desc id="desc">RUNLOG desktop layout: header, two-column hero, progress cards, timeline with filters, screenshot gallery, next challenge, footer.</desc>
+  <rect width="1200" height="760" fill="#f3f3f3"/>
+  <g fill="#fff" stroke="#333" stroke-width="2">
+    <rect x="48" y="24" width="1104" height="58"/>
+    <rect x="48" y="104" width="620" height="210"/>
+    <rect x="694" y="104" width="458" height="210"/>
+    <rect x="48" y="334" width="544" height="160"/>
+    <rect x="608" y="334" width="544" height="160"/>
+    <rect x="48" y="518" width="1104" height="128"/>
+    <rect x="48" y="662" width="1104" height="54"/>
+  </g>
+  <g fill="#333" font-family="Arial, sans-serif" font-size="16">
+    <text x="68" y="60">RUNLOG / navigation / language switch</text>
+    <text x="72" y="144">HERO: title, short intro, journal link</text>
+    <text x="716" y="144">Original CSS artwork</text>
+    <text x="68" y="372">HOLLOW KNIGHT: 108/112, 3/5 Pantheons, bindings</text>
+    <text x="628" y="372">SILKSONG: 100%, journal remainder, acts</text>
+    <text x="68" y="550">TIMELINE: filter controls + dated entries</text>
+    <text x="68" y="585">SCREENSHOTS: two attributed images + source links</text>
+    <text x="68" y="614">NEXT CHALLENGE: Celeste (planned)</text>
+    <text x="68" y="696">Footer: fan-site notice + usage terms</text>
+  </g>
+  <g stroke="#666" stroke-width="1">
+    <path d="M72 166H610M716 166H1128M68 400H572M628 400H1132M68 574H1128"/>
+    <path d="M72 188H530M716 188H1050M68 422H490M628 422H1070"/>
+  </g>
+</svg>
