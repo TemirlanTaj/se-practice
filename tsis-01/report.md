@@ -107,7 +107,7 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | `f0fac45` | The owner described a game-achievement journal | Requirements and content/privacy decisions committed in `f0fac45` |
-| CP2 Design | 2026-12-11 | Not committed | N/A | Sitemap, wireframes, and editable diagrams drafted locally; checkpoint not pushed |
+| CP2 Design | 2026-12-11 | `2d6d7ff` | N/A | Sitemap, wireframes, and two editable UML source diagrams committed |
 | CP3 Prototype | 2026-12-11 | Not committed | User requested an English-default site with Hollow Knight/Silksong progress | Static trilingual site, local images, filterable journal; no unchanged first-output commit |
 | CP4 Quality | 2026-12-11 | Not committed | User requested continuing implementation | Local browser checks and checker run; translation review, user test, AI review incomplete |
 | CP5 Launch | Not reached | Not created | N/A | No public deployment, release tag, or launch screenshots |
@@ -222,7 +222,7 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** Not preserved as an unchanged commit; the prototype was subsequently edited. The owner has not authorized any commit.
+**First usable output, committed unchanged:** Not preserved as an unchanged commit; the prototype was subsequently edited. CP1 and CP2 commits contain requirements and design only, not the initial site output.
 
 The first request that led to the prototype:
 
@@ -240,7 +240,7 @@ looked.
 | Looked for | What I found and removed |
 | --- | --- |
 | Unused code | No framework or package dependency was introduced; `node --check site/app.js` passed. A separate dead-code audit has not been run. |
-| Placeholder text | Searched the released page for placeholder text; no Lorem ipsum or invented personal identity remains. |
+| Placeholder text | Searched the current local page for placeholder text; no Lorem ipsum or invented personal identity remains. |
 | Fabricated claims | Removed the unsupported “no speedruns” statement; dates omit an unconfirmed year; Celeste is labelled as a plan. Owner must verify every progress claim. |
 | Exposed secrets | `check_tsis.py` W2 found no key-like strings, `.env`, nested `.git`, or `node_modules` in `site/`. |
 | Unnecessary packages | None; the site uses native HTML/CSS/JavaScript and has no package manifest. |
@@ -325,12 +325,12 @@ The tool, what it checked, and its real output or score.
 | Tool | What it checked | Result |
 | --- | --- | --- |
 | `node --check site/app.js` | JavaScript syntax | PASS (exit code 0) |
-| `python tests/check_tsis.py` | Assignment structure and evidence requirements | 17 PASS, 9 FAIL, 0 ERROR; run at HEAD `f0fac45` |
+| `python tests/check_tsis.py` | Assignment structure and evidence requirements | 17 PASS, 9 FAIL, 0 ERROR; run at HEAD `2d6d7ff` |
 
 ```text
 PASS   W1   site/: an entry page and a README
 FAIL   E1   evidence/: launch screenshots, desktop and mobile
-PASS   L9   report 7.1: every acceptance criterion traced to a test and a result
+FAIL   L4   report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5
 FAIL   L11  report 7.3-7.4: automated checks with output; a test with another person
 SUMMARY pass=17 fail=9 error=0   (26 checks)
 ```
@@ -355,7 +355,7 @@ results are claimed.
 | Secret handling | No site secrets used | W2 found no `.env`, nested `.git`, `node_modules`, or key-like strings in `site/`; no hosting credentials were entered |
 | Authentication (`none`, or the threat model) | None | Static public content; no accounts or protected information |
 | Graceful failure | Checked locally | T-13 intentionally triggered an image 404 and observed the fallback state |
-| Backup of source files | Not verified | Files are currently local and uncommitted; no independent backup was confirmed |
+| Backup of source files | Partly in local Git history | CP1 and CP2 are committed locally; the site is not committed and no remote backup was confirmed |
 
 ---
 
@@ -425,7 +425,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | E1 | No real launch desktop/mobile screenshots; there is no deployed site |
 | E2 | No per-language launch screenshots; there is no deployed site |
 | A1 | Six complete, unedited prompt/response exchanges with evaluations have not been assembled |
-| L4 | CP1 hash is recorded; CP2–CP5 do not yet have commits |
+| L4 | CP1 and CP2 hashes are recorded; CP3–CP5 do not yet have commits |
 | L7 | The unchanged first prototype output was not preserved as a commit |
 | L11 | No independent-person user test was performed |
 | L13 | No separate agentic review or verified review findings were produced |
