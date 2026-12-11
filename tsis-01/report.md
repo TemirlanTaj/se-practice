@@ -94,7 +94,7 @@ At least one criterion per story, in Given / When / Then:
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
 | Site structure, content, translations, and responsive verification | FR-01–FR-08, NFR-01–NFR-07 | must | 1 | In progress locally |
-| Sitemap, two wireframes, diagrams, and design decisions | US-01–US-06 | must | 1 | Drafts created locally; not committed |
+| Sitemap, two wireframes, diagrams, and design decisions | US-01–US-06 | must | 1 | Committed in CP2 (`2d6d7ff`) |
 | Translation review, test evidence, user test, AI review | AC-01–AC-06 | must | 2 | Partially tested; owner/independent review pending |
 | InfinityFree HTTPS deployment and launch evidence | NFR-01, NFR-04, NFR-05 | must | 2 | Not started |
 | Optional additional game entry after Celeste is played | FR-08 | could | 2 | Future work |
@@ -108,7 +108,7 @@ is optional: a question you asked me, and the answer, if any.
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | `f0fac45` | The owner described a game-achievement journal | Requirements and content/privacy decisions committed in `f0fac45` |
 | CP2 Design | 2026-12-11 | `2d6d7ff` | N/A | Sitemap, wireframes, and two editable UML source diagrams committed |
-| CP3 Prototype | 2026-12-11 | Not committed | User requested an English-default site with Hollow Knight/Silksong progress | Static trilingual site, local images, filterable journal; no unchanged first-output commit |
+| CP3 Prototype | 2026-12-11 | `b476566` | User requested an English-default site with Hollow Knight/Silksong progress | Static trilingual site, local images, filterable journal; initial unchanged output was not preserved |
 | CP4 Quality | 2026-12-11 | Not committed | User requested continuing implementation | Local browser checks and checker run; translation review, user test, AI review incomplete |
 | CP5 Launch | Not reached | Not created | N/A | No public deployment, release tag, or launch screenshots |
 
@@ -222,7 +222,7 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** Not preserved as an unchanged commit; the prototype was subsequently edited. CP1 and CP2 commits contain requirements and design only, not the initial site output.
+**First usable output, committed unchanged:** Not preserved as an unchanged commit; the prototype was subsequently edited. CP3 contains the later prototype, not the original unmodified output.
 
 The first request that led to the prototype:
 
@@ -310,13 +310,14 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-05 | navigation | Click header Next challenge | URL fragment becomes #next | Fragment became #next | PASS | Local page in VS Code Chromium, 2026-12-11 |
 | T-06 | language switching | Select Silksong filter, switch KAZ, RUS, ENG | Each language updates metadata and timeline text while keeping the filter, entry count, and URL | lang/title/first entry changed for kk, ru, en; Silksong remained pressed with 3 entries and the URL stayed unchanged | PASS | Local page in VS Code Chromium, 2026-12-11 |
 | T-07 | journal filtering | Select Hollow Knight, Silksong, then All | Counts are 6, 3, then 9 | Counts were 6, 3, then 9 | PASS | Local page in VS Code Chromium, 2026-12-11 |
-| T-08 | responsive layout | Set viewport widths to 320, 375, 768, and 1366 px; compare document and viewport widths | No horizontal overflow at each width | Document widths were 320, 360, 753, and 1350 px respectively; none exceeded the viewport | PASS | Local page in VS Code Chromium, 2026-12-11 |
+| T-08 | responsive layout | Set viewport widths to 320, 375, 768, and 1366 px; compare document and viewport widths | No horizontal overflow at each width | English document widths were 320, 360, 753, and 1351 px respectively; none exceeded the viewport | PASS | Local page in VS Code Chromium, 2026-12-11 |
 | T-09 | links | Inspect source links and the next-challenge section | Source links use HTTPS and noopener noreferrer; Celeste is a future plan | All three new-tab links met both conditions; Celeste is explicitly described as not started | PASS | Local page in VS Code Chromium, 2026-12-11 |
 | T-10 | forms | Inspect document for forms and input controls | No user-data collection controls | Zero forms and zero input, textarea, or select elements | PASS | Local page in VS Code Chromium, 2026-12-11 |
 | T-11 | accessibility | Inspect progressbar roles, labels and values; inspect image alt text | Progress values expose a name and correct min/max/current; all images have alt text | Values were 108/112 and 100/100 with labels and min 0; all images had non-empty alt text | PASS | Local page in VS Code Chromium, 2026-12-11 |
 | T-12 | browser compatibility | Reload page and inspect runtime errors and loaded assets | Page loads in the tested browser without JavaScript page errors | VS Code Chromium 150 loaded the page and both images; zero page errors. Other browsers were not tested | PASS | VS Code 1.150.0 / Electron 43.8.13 / Chromium 150, 2026-12-11 |
 | T-13 | error handling | Temporarily point the first gallery image to a missing local file | Image fallback state is applied instead of leaving the frame unchanged | The expected image-unavailable class appeared after the deliberate 404; original source was restored and page reloaded | PASS | Local page in VS Code Chromium, 2026-12-11 |
 | T-14 | deployed-site | Attempt launch checks for language, navigation, assets, forms, and mobile | A public HTTPS build is available for those checks | No public URL/deployment exists; checks on a deployed build could not be run | FAIL | No deployed environment, 2026-12-11 |
+| T-15 | translation and responsive layout | Switch each locale; inspect screenshot headings and Pantheon unit at 320, 375, 768, and 1366 px | Localized text identifies the existing game screenshots; no viewport overflows | EN/RU/KK captions updated as expected; every locale fit all four widths; Russian unit rendered as “пантеонов” | PASS | Local page in VS Code Chromium, 2026-12-11 |
 
 ### 7.3 Automated checks
 
@@ -325,12 +326,13 @@ The tool, what it checked, and its real output or score.
 | Tool | What it checked | Result |
 | --- | --- | --- |
 | `node --check site/app.js` | JavaScript syntax | PASS (exit code 0) |
-| `python tests/check_tsis.py` | Assignment structure and evidence requirements | 17 PASS, 9 FAIL, 0 ERROR; run at HEAD `2d6d7ff` |
+| `python tests/check_tsis.py` | Assignment structure and evidence requirements | 17 PASS, 9 FAIL, 0 ERROR; run at HEAD `b476566` |
 
 ```text
 PASS   W1   site/: an entry page and a README
 FAIL   E1   evidence/: launch screenshots, desktop and mobile
-FAIL   L4   report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5
+FAIL   L4   report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5  section 2.5: the date, the commit hash and what changed for CP4, CP5
+PASS   L10  report 7.2: 12+ executed tests in the nine categories  15 tests, nine categories, 14 PASS
 FAIL   L11  report 7.3-7.4: automated checks with output; a test with another person
 SUMMARY pass=17 fail=9 error=0   (26 checks)
 ```
@@ -355,7 +357,7 @@ results are claimed.
 | Secret handling | No site secrets used | W2 found no `.env`, nested `.git`, `node_modules`, or key-like strings in `site/`; no hosting credentials were entered |
 | Authentication (`none`, or the threat model) | None | Static public content; no accounts or protected information |
 | Graceful failure | Checked locally | T-13 intentionally triggered an image 404 and observed the fallback state |
-| Backup of source files | Partly in local Git history | CP1 and CP2 are committed locally; the site is not committed and no remote backup was confirmed |
+| Backup of source files | Partly in local Git history | CP1–CP3 are committed locally; no remote backup was confirmed |
 
 ---
 
@@ -425,7 +427,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | E1 | No real launch desktop/mobile screenshots; there is no deployed site |
 | E2 | No per-language launch screenshots; there is no deployed site |
 | A1 | Six complete, unedited prompt/response exchanges with evaluations have not been assembled |
-| L4 | CP1 and CP2 hashes are recorded; CP3–CP5 do not yet have commits |
+| L4 | CP1–CP3 hashes are recorded; CP4 and CP5 do not yet have commits |
 | L7 | The unchanged first prototype output was not preserved as a commit |
 | L11 | No independent-person user test was performed |
 | L13 | No separate agentic review or verified review findings were produced |
