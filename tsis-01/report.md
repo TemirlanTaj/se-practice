@@ -109,7 +109,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-11 | `f0fac45` | The owner described a game-achievement journal | Requirements and content/privacy decisions committed in `f0fac45` |
 | CP2 Design | 2026-12-11 | `2d6d7ff` | N/A | Sitemap, wireframes, and two editable UML source diagrams committed |
 | CP3 Prototype | 2026-12-11 | `b476566` | User requested an English-default site with Hollow Knight/Silksong progress | Static trilingual site, local images, filterable journal; initial unchanged output was not preserved |
-| CP4 Quality | 2026-12-11 | Not committed | User requested continuing implementation | Local browser checks and checker run; translation review, user test, AI review incomplete |
+| CP4 Quality | 2026-12-11 | `881b0ef` | User requested continuing implementation | 15 test records and traceability; locale wording corrected; owner translation review, user test, AI review incomplete |
 | CP5 Launch | Not reached | Not created | N/A | No public deployment, release tag, or launch screenshots |
 
 ---
@@ -326,12 +326,12 @@ The tool, what it checked, and its real output or score.
 | Tool | What it checked | Result |
 | --- | --- | --- |
 | `node --check site/app.js` | JavaScript syntax | PASS (exit code 0) |
-| `python tests/check_tsis.py` | Assignment structure and evidence requirements | 17 PASS, 9 FAIL, 0 ERROR; run at HEAD `b476566` |
+| `python tests/check_tsis.py` | Assignment structure and evidence requirements | 17 PASS, 9 FAIL, 0 ERROR; run at HEAD `881b0ef` |
 
 ```text
 PASS   W1   site/: an entry page and a README
 FAIL   E1   evidence/: launch screenshots, desktop and mobile
-FAIL   L4   report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5  section 2.5: the date, the commit hash and what changed for CP4, CP5
+FAIL   L4   report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5  section 2.5: the date, the commit hash and what changed for CP5
 PASS   L10  report 7.2: 12+ executed tests in the nine categories  15 tests, nine categories, 14 PASS
 FAIL   L11  report 7.3-7.4: automated checks with output; a test with another person
 SUMMARY pass=17 fail=9 error=0   (26 checks)
@@ -357,7 +357,7 @@ results are claimed.
 | Secret handling | No site secrets used | W2 found no `.env`, nested `.git`, `node_modules`, or key-like strings in `site/`; no hosting credentials were entered |
 | Authentication (`none`, or the threat model) | None | Static public content; no accounts or protected information |
 | Graceful failure | Checked locally | T-13 intentionally triggered an image 404 and observed the fallback state |
-| Backup of source files | Partly in local Git history | CP1–CP3 are committed locally; no remote backup was confirmed |
+| Backup of source files | Partly in local Git history | CP1–CP4 are committed locally; no remote backup was confirmed |
 
 ---
 
@@ -427,7 +427,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | E1 | No real launch desktop/mobile screenshots; there is no deployed site |
 | E2 | No per-language launch screenshots; there is no deployed site |
 | A1 | Six complete, unedited prompt/response exchanges with evaluations have not been assembled |
-| L4 | CP1–CP3 hashes are recorded; CP4 and CP5 do not yet have commits |
+| L4 | CP1–CP4 hashes are recorded; CP5 does not yet have a commit |
 | L7 | The unchanged first prototype output was not preserved as a commit |
 | L11 | No independent-person user test was performed |
 | L13 | No separate agentic review or verified review findings were produced |
