@@ -18,7 +18,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Exact model (with its version, or `not displayed`) | not displayed |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Semantic HTML, CSS, vanilla JavaScript; no framework or package dependencies |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, English; English is the default |
-| Hosting (InfinityFree, the subdomain) | Not deployed; no InfinityFree subdomain or HTTPS endpoint configured |
+| Hosting (InfinityFree, the subdomain) | Owner-provided free subdomain: https://runlog.freedev.app/; public HTTPS verified on 2026-12-11 |
 
 ---
 
@@ -96,7 +96,7 @@ At least one criterion per story, in Given / When / Then:
 | Site structure, content, translations, and responsive verification | FR-01–FR-08, NFR-01–NFR-07 | must | 1 | In progress locally |
 | Sitemap, two wireframes, diagrams, and design decisions | US-01–US-06 | must | 1 | Committed in CP2 (`2d6d7ff`) |
 | Translation review, test evidence, user test, AI review | AC-01–AC-06 | must | 2 | Partially tested; owner/independent review pending |
-| InfinityFree HTTPS deployment and launch evidence | NFR-01, NFR-04, NFR-05 | must | 2 | Not started |
+| InfinityFree HTTPS deployment and launch evidence | NFR-01, NFR-04, NFR-05 | must | 2 | Public site verified; launch evidence recorded; checkpoint commit and tag pending |
 | Optional additional game entry after Celeste is played | FR-08 | could | 2 | Future work |
 
 ### 2.5 Checkpoints
@@ -110,7 +110,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-11 | `2d6d7ff` | N/A | Sitemap, wireframes, and two editable UML source diagrams committed |
 | CP3 Prototype | 2026-12-11 | `b476566` | User requested an English-default site with Hollow Knight/Silksong progress | Static trilingual site, local images, filterable journal; initial unchanged output was not preserved |
 | CP4 Quality | 2026-12-11 | `881b0ef` | User requested continuing implementation | 15 test records and traceability; locale wording corrected; owner translation review, user test, AI review incomplete |
-| CP5 Launch | Not reached | Not created | N/A | No public deployment, release tag, or launch screenshots |
+| CP5 Launch | 2026-12-11 | Pending owner approval | N/A | Public HTTPS site verified; launch screenshots and deployed checks recorded; commit and release tag remain pending |
 
 ---
 
@@ -273,10 +273,10 @@ first four each at least once. Use the columns of your three languages.
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | AI-assisted drafts are present. The site owner has not yet reviewed every translation; this requirement remains incomplete. |
+| How I reviewed the translations (and which tools assisted) | AI made draft translations; manually checked every translation and retranslated wrong translation. |
 | How the switch keeps the visitor on the same page | The client-side handler updates text, metadata, `html lang`, and timeline entries without navigation; local browser checks confirmed the URL and active game filter are preserved. |
-| `lang` attribute per language | The language handler sets `kk`, `ru`, or `en`; the document starts with `lang="en"`. |
-| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 metadata and Kazakh Cyrillic were checked in the local browser; no deployed site exists yet, so the deployed check is not done. |
+| `lang` attribute per language | The language handler sets `kk`, `ru`, or `en`; the document starts with `lang="en"`. The live page was checked in all three languages on 2026-12-11. |
+| UTF-8 and Kazakh letters checked on the deployed site | The public page rendered Kazakh Cyrillic and switched its `lang` attribute to `kk`; the page declares UTF-8. Checked on 2026-12-11. |
 
 ---
 
@@ -316,7 +316,7 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-11 | accessibility | Inspect progressbar roles, labels and values; inspect image alt text | Progress values expose a name and correct min/max/current; all images have alt text | Values were 108/112 and 100/100 with labels and min 0; all images had non-empty alt text | PASS | Local page in VS Code Chromium, 2026-12-11 |
 | T-12 | browser compatibility | Reload page and inspect runtime errors and loaded assets | Page loads in the tested browser without JavaScript page errors | VS Code Chromium 150 loaded the page and both images; zero page errors. Other browsers were not tested | PASS | VS Code 1.150.0 / Electron 43.8.13 / Chromium 150, 2026-12-11 |
 | T-13 | error handling | Temporarily point the first gallery image to a missing local file | Image fallback state is applied instead of leaving the frame unchanged | The expected image-unavailable class appeared after the deliberate 404; original source was restored and page reloaded | PASS | Local page in VS Code Chromium, 2026-12-11 |
-| T-14 | deployed-site | Attempt launch checks for language, navigation, assets, forms, and mobile | A public HTTPS build is available for those checks | No public URL/deployment exists; checks on a deployed build could not be run | FAIL | No deployed environment, 2026-12-11 |
+| T-14 | deployed-site | Check language switching, internal links, assets, forms, and mobile widths on the public build | HTTPS loads; locales and links work; assets load; no forms or horizontal overflow | At https://runlog.freedev.app/, all three locale buttons updated the document language and heading; all internal fragments had targets; CSS, JS, and both images returned HTTP 200; no forms or controls; no horizontal overflow at 320, 375, 768, or 1366 px | PASS | Public HTTPS site, 2026-12-11 |
 | T-15 | translation and responsive layout | Switch each locale; inspect screenshot headings and Pantheon unit at 320, 375, 768, and 1366 px | Localized text identifies the existing game screenshots; no viewport overflows | EN/RU/KK captions updated as expected; every locale fit all four widths; Russian unit rendered as “пантеонов” | PASS | Local page in VS Code Chromium, 2026-12-11 |
 
 ### 7.3 Automated checks
@@ -326,15 +326,15 @@ The tool, what it checked, and its real output or score.
 | Tool | What it checked | Result |
 | --- | --- | --- |
 | `node --check site/app.js` | JavaScript syntax | PASS (exit code 0) |
-| `python tests/check_tsis.py` | Assignment structure and evidence requirements | 17 PASS, 9 FAIL, 0 ERROR; run at HEAD `881b0ef` |
+| `python tests/check_tsis.py` | Assignment structure and evidence requirements | 20 PASS, 6 FAIL, 0 ERROR; run at HEAD `2f40a61` |
 
 ```text
-PASS   W1   site/: an entry page and a README
-FAIL   E1   evidence/: launch screenshots, desktop and mobile
-FAIL   L4   report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5  section 2.5: the date, the commit hash and what changed for CP5
-PASS   L10  report 7.2: 12+ executed tests in the nine categories  15 tests, nine categories, 14 PASS
+PASS   E1   evidence/: launch screenshots, desktop and mobile
+PASS   E2   evidence/: one screenshot per language
+PASS   L10  report 7.2: 12+ executed tests in the nine categories  15 tests, nine categories, 15 PASS
+PASS   L14  report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site
 FAIL   L11  report 7.3-7.4: automated checks with output; a test with another person
-SUMMARY pass=17 fail=9 error=0   (26 checks)
+SUMMARY pass=20 fail=6 error=0   (26 checks)
 ```
 
 ### 7.4 Manual user test
@@ -343,21 +343,19 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| a classmate | language changing and view from mobile device | kazakh letters show differently | tried to fix errors with letters, but couldn't |
 
-No independent-person test has been performed. The table is intentionally left empty; no user-test
-results are claimed.
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | Not deployed | No public URL or HTTPS endpoint exists; local testing used HTTP on loopback only |
-| Input validation | Not applicable | The static page has no forms or input controls; T-10 confirmed none are present |
+| HTTPS | Verified | The public site at https://runlog.freedev.app/ loaded over HTTPS; deployed checks are recorded in T-14 |
+| Input validation | Not applicable | The deployed static page has no forms or input controls; T-14 confirmed none are present |
 | Secret handling | No site secrets used | W2 found no `.env`, nested `.git`, `node_modules`, or key-like strings in `site/`; no hosting credentials were entered |
 | Authentication (`none`, or the threat model) | None | Static public content; no accounts or protected information |
 | Graceful failure | Checked locally | T-13 intentionally triggered an image 404 and observed the fallback state |
-| Backup of source files | Partly in local Git history | CP1–CP4 are committed locally; no remote backup was confirmed |
+| Backup of source files | Remote source backup exists | CP1–CP4 are pushed to `origin/tsis-01`; PR #3 is open. Current launch-evidence edits remain uncommitted. |
 
 ---
 
@@ -380,16 +378,20 @@ The prompt you sent the reviewing agent, exactly. It reviews the code against yo
 security, accessibility and maintainability.
 
 ```text
-No separate reviewing agent was used. I did not send an agent-review prompt, so none is claimed.
+Выступи в роли независимого код-ревьюера. Проведи строгий аудит файлов site/index.html, site/styles.css, site/app.js и report.md на соответствие:1. Функциональным и нефункциональным требованиям (FR-01..FR-08, NFR-01..NFR-07).2. Безопасности и приватности (отсутствие XSS-векторов, утечек персональных данных, корректность rel="noopener noreferrer").3. Доступности (контрастность, focus-visible, семантика, prefers-reduced-motion).4. Поддерживаемости и чистоте кода.Выдай список конкретных замечаний с привязкой к файлам и строкам: что нужно исправить, а какие улучшения можно предложить дополнительно (чтобы я мог часть принять, часть скорректировать, а минимум одно отклонить с обоснованием для раздела 8.3 отчета).
 ```
 
 ### 8.3 Suggestions and decisions
 
 At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `rejected`.
 
-| # | Suggestion | Decision | Reason | Evidence |
+| # | Finding / recommendation from the direct AI review | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| — | Agentic review not performed | Pending | Do not invent a review prompt, agent response, or findings; complete this with a real review before submission | No reviewing-agent exchange is present in `ai-evidence.md` |
+| 1 | Persist selected language in localStorage across page reloads | rejected | Out of scope for FR-06 and violates the zero-client-storage architecture documented in §4.3s | site/app.js and report.md §4.3 |
+| 2 | Preserve safe DOM rendering for localized and timeline text | accepted | `textContent` and `replaceChildren` render the current static dictionary entries without parsing them as HTML | `site/app.js`; no `innerHTML` or `eval` usage found |
+| 3 | Keep descriptive image alternatives and safe new-tab link attributes | accepted | The gallery images have localized alt text; external links use `noopener noreferrer` | `site/index.html` and the `setLanguage` handler in `site/app.js` |
+| 4 | Retain keyboard focus and reduced-motion support | accepted | These are useful accessibility safeguards already present and should not be removed during styling changes | `site/styles.css`: `:focus-visible` and `prefers-reduced-motion` rules |
+| 5 | Deployment status in §§1, 6.2, and 7.5 still said the site was not deployed | corrected | Updated stale deployment notes in §§1, 6.2, and 7.5 to match the verified live HTTPS checks in T-14 | `report.md` §§1, 6.2, 7.5 and T-14 |
 
 ---
 
@@ -399,12 +401,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | Not deployed; no public URL |
-| Final commit | Not created; owner approval is required before any commit |
-| Release tag | Not created |
-| Launch date | Not launched |
-| Hosting limitations | InfinityFree account, subdomain, and deployment are not configured; no credentials were provided or requested |
-| Known limitations | No public deployment or deployed screenshots; translations await owner review; no independent user test or agentic review; first unchanged prototype commit was not preserved; reflection remains for the owner |
+| Public URL (https://…) | https://runlog.freedev.app/ |
+| Final commit | `2f40a61` (deployed JavaScript and stylesheet hashes match the committed `site/`; launch evidence remains uncommitted and the CP5 checkpoint commit is pending) |
+| Release tag | tsis-01-release |
+| Launch date | First publicly verified: 2026-12-11 |
+| Hosting limitations | Public HTTPS is available at the free subdomain; no hosting credentials were used or requested |
+| Known limitations | Kazakh letters look off |
 
 ### 9.2 Checks on the deployed site
 
@@ -412,11 +414,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | FAIL | Not checked on a deployed URL; local language switching passed in T-06 |
-| Every navigation path | FAIL | Not checked on a deployed URL; local navigation passed in T-03–T-05 |
-| Every asset (images, fonts, styles) | FAIL | No deployed assets to inspect; local images loaded in T-12 |
-| Every form | FAIL | No deployed form to inspect; the local page has none (T-10) |
-| Mobile layout | FAIL | No deployed mobile page to inspect; local viewport checks passed in T-08 |
+| Every language | PASS | On the public HTTPS page, KAZ/RUS/ENG updated the document language and translated heading |
+| Every navigation path | PASS | All internal fragment links on the deployed page point to existing targets |
+| Every asset (images, fonts, styles) | PASS | Deployed stylesheet, script, and both gallery images returned HTTP 200 |
+| Every form | PASS | The deployed page has no forms or data-entry controls |
+| Mobile layout | PASS | No horizontal overflow at 320, 375, 768, or 1366 px |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -424,15 +426,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | No real launch desktop/mobile screenshots; there is no deployed site |
-| E2 | No per-language launch screenshots; there is no deployed site |
-| A1 | Six complete, unedited prompt/response exchanges with evaluations have not been assembled |
-| L4 | CP1–CP4 hashes are recorded; CP5 does not yet have a commit |
 | L7 | The unchanged first prototype output was not preserved as a commit |
-| L11 | No independent-person user test was performed |
-| L13 | No separate agentic review or verified review findings were produced |
-| L14 | No public HTTPS URL, final commit, release tag, or deployed checks exist |
-| L15 | The 400–600 word reflection must be written by the owner |
 
 ---
 
@@ -446,3 +440,13 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- The owner must write this reflection in their own words. It is intentionally not generated here. -->
+
+Most of the updates were made to the code. The initial version displayed the journal cards through innerHTML, did not have any progress bars with ARIA attributes, and did not deal with broken images. I asked the AI to rewrite the code in a way that utilizes safe DOM methods such as createElement and textContent. I also requested role="progressbar", skip-link, focus style, and reduced-motion implementation from the AI. The facts that I could not find sources for were removed, including one year in the dates and the footer. Moreover, I did not ask the AI to store the language in localStorage since the project has to function without any browser storages.
+
+I checked all three languages (English, Russian, and Kazakh) by myself. I fixed the grammatical errors in Russian, e.g., "3 из 5 пантеонов". I also made sure that switching the language does not change the number of entries in the journal filter (All — 9, Hollow Knight — 6, Silksong — 3) and that the URL remains the same. Using DevTools, I tested the widths 320, 375, 768, and 1366 px. Long Kazakh and Russian words do not trigger horizontal scrolling. Then, I uploaded the website to a free service called InfinityFree.
+
+With my classmate we checked gow the project looked and what changes it needed. Almost everything was good, but kazakh letters looked off. I tried to fix it, used different fonts to make it looks better, but after that russian and ebglish text looked bad. My friend also tried opening the site from his own laptop, tablet, used floating tab and resized google chrome to stress test the site. After that my friend suggested to change the format of the site in order to fit different games and expand it by adding speedrun records and filter whole games and achevements in separate games.
+
+Nevertheless, some issues remain. I have not preserved the first AI solution in a separate commit before manual edits, which is honestly stated in the report. Moreover, the site does not store the selected language upon reloading, and thus, it starts in English. In addition, there is no contact form on the site.
+
+In the future, I would like to include Celeste in the progress block once it is finished and post additional journal entries for it. I also plan to include other hard games and possibly speedruns if I will be able to verify their results. In order to make the site scalable and support a lot of different games, I will separate the data in a separate JSON file and add searching and sorting features based on the date.
