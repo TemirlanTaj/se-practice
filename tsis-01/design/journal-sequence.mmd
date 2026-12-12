@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor Visitor
+    participant Page as index.html
+    participant App as app.js
+    participant Copy as Locale dictionaries
+    participant Journal as Timeline
+
+    Visitor->>Page: Select KAZ / RUS / ENG
+    Page->>App: Language button click
+    App->>Copy: Read selected language strings
+    App->>Page: Update text, title, metadata, html lang
+    App->>Journal: Re-render entries in the active filter
+    App->>Page: Update aria-pressed and live announcement
+    Note over Visitor,Journal: No navigation or persistent storage
+
+    Visitor->>Page: Select a game filter
+    Page->>App: Filter button click
+    App->>Journal: Render matching dated entries
+    App->>Page: Update pressed state and result count

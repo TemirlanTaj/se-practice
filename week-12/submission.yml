@@ -1,0 +1,63 @@
+# week-12/submission.yml — your declaration for this lab.
+#
+# Facts only. Every explanation goes in lab-report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+week: "12"
+
+student:
+  name:
+  student_id:          # as in KBTU records, e.g. 00X000000
+  github:              # your GitHub username, the one that owns the repo
+
+assistant:
+  tool: Copilot SDK in VS Code
+  model: not displayed
+
+project:
+  starting_point: week-11
+  baseline_commit: 51a8efd
+  language: ts
+  lowcode_builder:     # student must choose a free builder
+  lowcode_plan:        # student must confirm its free plan
+
+counts:
+  code_pass: 8
+  lowcode_pass: 0
+  lowcode_simulated: 0
+  claims_checked: 0
+
+decision:
+  recommended:         # pending evidence from both builds
+
+checker:
+  # Provisional current run; update after the student completes the low-code work.
+  pass: 9
+  fail: 8
+  error: 1
+  commit: efc24f3
+  known_fails: [A3, E3, L5, L7, L8, L9, L10, L11, L12]
+
+review_findings:
+  # Three or more facts the comparison taught you. One line each, and each one names what it is
+  # about: a test case (T1-T8), a criterion (SC1-SC6), a reason code, or a file.
+  # Worthless:        "Low-code was easier but less flexible"
+  # Worth everything: "T8: the builder appended every check to the bookings table, so the data changed - FAIL"
+  - "T7: a request ending exactly at 14:00 is available because overlap uses strict boundaries."
+  - "SC5: running T1-T7 leaves B1 10:00-11:00 and B2 14:00-15:00 unchanged."
+  - "validation.ts: 1.5 minutes and an end after 24:00 return invalid_time."
+
+honesty:
+  contract_before_build: yes
+  booking_rules_unchanged: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: no
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

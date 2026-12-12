@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0d12">
+    <meta name="description" content="A personal journal of difficult game runs: Hollow Knight, Silksong, and future challenges.">
+    <title>RUNLOG — game journal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="RUNLOG — home" data-i18n-aria-label="brandLabel">
+        <span class="wordmark-icon" aria-hidden="true">R</span>
+        <span>RUN<span class="accent">LOG</span><small data-i18n="brandSub">PERSONAL GAME JOURNAL</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation" data-i18n-aria-label="navLabel">
+        <a href="#progress" data-i18n="navProgress">Progress</a>
+        <a href="#journal" data-i18n="navJournal">Journal</a>
+        <a href="#next" data-i18n="navNext">Next challenge</a>
+      </nav>
+      <div class="language-switch" role="group" aria-label="Choose language" data-i18n-aria-label="languageLabel">
+        <button type="button" data-lang="kk" aria-pressed="false">KAZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RUS</button>
+        <button type="button" data-lang="en" aria-pressed="true">ENG</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero page-width" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="eyebrow">PLAYER LOG // 001</span></p>
+          <h1 id="hero-title" data-i18n="heroTitle">NOT JUST FINISH. SEE IT THROUGH.</h1>
+          <p class="hero-lede" data-i18n="heroLead">A personal archive of difficult runs: honest numbers, milestone attempts, and a clear list of what remains.</p>
+          <a class="button button-primary" href="#journal"><span data-i18n="heroButton">Open the journal</span><span aria-hidden="true">↘</span></a>
+          <p class="hero-note" data-i18n="heroNote">My own notes. My own progress.</p>
+        </div>
+        <div class="hero-art" aria-label="Decorative illustration of game progress" data-i18n-aria-label="artLabel" role="img">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="sigil" aria-hidden="true"><span>R</span></div>
+          <span class="art-label art-label-top" data-i18n="artTop">LOG ENTRY · 01</span>
+          <span class="art-label art-label-bottom" data-i18n="artBottom">NEXT: HARDER</span>
+          <span class="crosshair crosshair-one" aria-hidden="true">+</span>
+          <span class="crosshair crosshair-two" aria-hidden="true">+</span>
+        </div>
+        <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>03</span></div>
+      </section>
+
+      <section class="status-strip page-width" aria-label="Run summary" data-i18n-aria-label="summaryLabel">
+        <div><span class="status-label" data-i18n="stripOneLabel">ACTIVE ARCHIVE</span><strong>HOLLOW KNIGHT <span class="status-divider">/</span> SILKSONG</strong></div>
+        <div><span class="status-label" data-i18n="stripTwoLabel">CURRENT GOAL</span><strong data-i18n="stripTwoValue">A NEW DIFFICULTY LEVEL</strong></div>
+        <div class="status-stamp"><span aria-hidden="true">✳</span><span data-i18n="stamp">PLAY HONEST</span></div>
+      </section>
+
+      <section class="section page-width" id="progress" aria-labelledby="progress-title">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="section-number">01</span><span data-i18n="progressEyebrow">RUN SUMMARY</span></p><h2 id="progress-title" data-i18n="progressTitle">TWO WORLDS. NEITHER LETS GO.</h2></div>
+          <p class="section-aside" data-i18n="progressAside">Progress is more than a percentage. This log separates what is complete from what still awaits another run.</p>
+        </div>
+        <div class="game-grid">
+          <article class="game-card game-card-hk">
+            <div class="game-card-top"><span class="game-index">GAME FILE // 01</span><span class="file-status"><i></i><span data-i18n="statusInProgress">IN PROGRESS</span></span></div>
+            <h3>HOLLOW<br><span>KNIGHT</span></h3>
+            <p class="game-subtitle" data-i18n="hkSubtitle">Hallownest · the run is not over</p>
+            <div class="progress-label"><span data-i18n="completion">Overall progress</span><strong>108 <small>/ 112</small></strong></div>
+            <div class="progress-track" role="progressbar" aria-label="Hollow Knight progress: 108 of 112" data-i18n-aria-label="hkProgressLabel" aria-valuenow="108" aria-valuemin="0" aria-valuemax="112"><span style="--progress:96.43%"></span></div>
+            <div class="stat-pair">
+              <div><strong>3<span>/5</span></strong><span data-i18n="pantheons">pantheons</span></div>
+              <div><strong>ALL<br><span>BINDINGS</span></strong><span data-i18n="bindings">on the first three</span></div>
+              <div><strong>50–60<span>h</span></strong><span data-i18n="playtime">approx., my estimate</span></div>
+            </div>
+            <p class="card-footnote" data-i18n="hkFootnote">It was difficult. This run is not complete: two Pantheons remain.</p>
+          </article>
+          <article class="game-card game-card-ss">
+            <div class="game-card-top"><span class="game-index">GAME FILE // 02</span><span class="file-status file-status-clear"><i></i><span data-i18n="statusClear">GAME CLEARED</span></span></div>
+            <h3>HOLLOW KNIGHT:<br><span>SILKSONG</span></h3>
+            <p class="game-subtitle" data-i18n="ssSubtitle">Pharloom · main challenge cleared</p>
+            <div class="progress-label"><span data-i18n="completion">Overall progress</span><strong>100<small>%</small></strong></div>
+            <div class="progress-track progress-track-red" role="progressbar" aria-label="Silksong progress: 100 percent" data-i18n-aria-label="ssProgressLabel" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span style="--progress:100%"></span></div>
+            <div class="stat-pair stat-pair-ss">
+              <div><strong>03</strong><span data-i18n="acts">acts completed</span></div>
+              <div><strong>02–03</strong><span data-i18n="journalRemain">enemies left in the journal</span></div>
+              <div><strong>50–60<span>h</span></strong><span data-i18n="playtime">approx., my estimate</span></div>
+            </div>
+            <p class="card-footnote" data-i18n="ssFootnote">The game is at 100%; a few Hunter's Journal entries are still unfinished.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section journal-section" id="journal" aria-labelledby="journal-title">
+        <div class="page-width">
+          <div class="section-heading">
+            <div><p class="eyebrow"><span class="section-number">02</span><span data-i18n="journalEyebrow">FIELD NOTES</span></p><h2 id="journal-title" data-i18n="journalTitle">A RUN, BY DATE AND ATTEMPT.</h2></div>
+            <p class="section-aside" data-i18n="journalAside">Years are omitted because they are unconfirmed. The Hollow Knight start date is approximate.</p>
+          </div>
+          <div class="journal-controls">
+            <span class="filter-label" data-i18n="filterLabel">FILTER BY GAME</span>
+            <div class="journal-filters" role="group" aria-label="Filter journal by game" data-i18n-aria-label="filterLabel">
+              <button type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">All entries</button>
+              <button type="button" data-filter="hollow-knight" aria-pressed="false" data-i18n="filterHk">Hollow Knight</button>
+              <button type="button" data-filter="silksong" aria-pressed="false" data-i18n="filterSilksong">Silksong</button>
+            </div>
+          </div>
+          <ol class="timeline" id="timeline" aria-label="Game run timeline" data-i18n-aria-label="timelineLabel"></ol>
+          <p class="sr-only" id="journal-announcement" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="section page-width" id="frames" aria-labelledby="frames-title">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="section-number">03</span><span data-i18n="framesEyebrow">GAME SCREENSHOTS</span></p><h2 id="frames-title" data-i18n="framesTitle">FRAMES FROM THE GAMES.</h2></div>
+          <p class="section-aside" data-i18n="framesAside">Official game screenshots. This is a personal fan journal and is not affiliated with Team Cherry.</p>
+        </div>
+        <div class="gallery">
+          <figure class="frame-card">
+            <div class="frame-image"><img src="assets/hollow-knight.jpg" alt="Official Hollow Knight screenshot" data-i18n-alt="hkAlt" width="1920" height="1080" loading="lazy"><span class="frame-number">FRAME 01</span></div>
+            <figcaption><span>HOLLOW KNIGHT</span><a href="https://store.steampowered.com/app/367520/Hollow_Knight/" target="_blank" rel="noopener noreferrer" data-i18n="sourceLink">Source ↗</a></figcaption>
+          </figure>
+          <figure class="frame-card">
+            <div class="frame-image"><img src="assets/silksong.jpg" alt="Official Hollow Knight: Silksong screenshot" data-i18n-alt="ssAlt" width="1920" height="1080" loading="lazy"><span class="frame-number">FRAME 02</span></div>
+            <figcaption><span>HOLLOW KNIGHT: SILKSONG</span><a href="https://store.steampowered.com/app/1030300/Hollow_Knight_Silksong/" target="_blank" rel="noopener noreferrer" data-i18n="sourceLink">Source ↗</a></figcaption>
+          </figure>
+        </div>
+        <p class="image-credit" data-i18n="imageCredit">Screenshots: Team Cherry / Steam. Used in a non-commercial original game journal; see Team Cherry's terms in the site README.</p>
+      </section>
+
+      <section class="next-challenge page-width" id="next" aria-labelledby="next-title">
+        <div class="next-mark" aria-hidden="true">NEXT<br>RUN</div>
+        <div class="next-copy"><p class="eyebrow"><span class="section-number">04</span><span data-i18n="nextEyebrow">NEXT CHALLENGE</span></p><h2 id="next-title">CELESTE<span class="question-mark">?</span></h2><p data-i18n="nextText">I plan to try Celeste next, another difficult game. This is a plan, not a run that has started.</p></div>
+        <span class="next-arrow" aria-hidden="true">↗</span>
+      </section>
+    </main>
+
+    <footer class="site-footer page-width">
+      <a class="wordmark footer-mark" href="#top"><span class="wordmark-icon" aria-hidden="true">R</span><span>RUN<span class="accent">LOG</span><small data-i18n="brandSub">PERSONAL GAME JOURNAL</small></span></a>
+      <p data-i18n="footerNote">A fan site for a personal game journal. Hollow Knight and Silksong belong to Team Cherry.</p>
+      <a class="footer-policy" href="https://www.teamcherry.com.au/faq" target="_blank" rel="noopener noreferrer" data-i18n="licenseLink">Usage terms ↗</a>
+      <p class="footer-copy">© <span data-i18n="footerName">RUNLOG · personal journal</span></p>
+    </footer>
+    <p class="sr-only" id="language-announcement" aria-live="polite"></p>
+  </body>
+</html>
