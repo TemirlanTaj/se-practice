@@ -110,7 +110,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-11 | `2d6d7ff` | N/A | Sitemap, wireframes, and two editable UML source diagrams committed |
 | CP3 Prototype | 2026-12-11 | `b476566` | User requested an English-default site with Hollow Knight/Silksong progress | Static trilingual site, local images, filterable journal; initial unchanged output was not preserved |
 | CP4 Quality | 2026-12-11 | `881b0ef` | User requested continuing implementation | 15 test records and traceability; locale wording corrected; owner translation review, user test, AI review incomplete |
-| CP5 Launch | 2026-12-11 | Pending owner approval | N/A | Public HTTPS site verified; launch screenshots and deployed checks recorded; commit and release tag remain pending |
+| CP5 Launch | 2026-12-11 | 66d1484 | N/A | Public HTTPS site verified; launch screenshots and deployed checks recorded; commit and release tag remain pending |
 
 ---
 
@@ -402,7 +402,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | | |
 | --- | --- |
 | Public URL (https://…) | https://runlog.freedev.app/ |
-| Final commit | `2f40a61` (deployed JavaScript and stylesheet hashes match the committed `site/`; launch evidence remains uncommitted and the CP5 checkpoint commit is pending) |
+| Final commit | `66d1484` (deployed JavaScript and stylesheet hashes match the committed `site/`; launch evidence remains uncommitted and the CP5 checkpoint commit is pending) |
 | Release tag | tsis-01-release |
 | Launch date | First publicly verified: 2026-12-11 |
 | Hosting limitations | Public HTTPS is available at the free subdomain; no hosting credentials were used or requested |
