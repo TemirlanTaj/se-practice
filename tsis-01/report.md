@@ -402,7 +402,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | | |
 | --- | --- |
 | Public URL (https://…) | https://runlog.freedev.app/ |
-| Final commit | `66d1484` (deployed JavaScript and stylesheet hashes match the committed `site/`; launch evidence remains uncommitted and the CP5 checkpoint commit is pending) |
+| Final commit | `90f5935` |
 | Release tag | tsis-01-release |
 | Launch date | First publicly verified: 2026-12-11 |
 | Hosting limitations | Public HTTPS is available at the free subdomain; no hosting credentials were used or requested |
